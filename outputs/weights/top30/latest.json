@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-05T00:11:21+00:00",
+  "asof": "2026-12-04",
+  "rebalance_date": "2026-12-01",
+  "universe": "top30",
+  "strategy": "C - Hybride",
+  "llm_weight": 0.5,
+  "scorer": "llm",
+  "model": "claude-haiku-5-5",
+  "n_positions": 10,
+  "weights": {
+    "DIS": 0.112756,
+    "KO": 0.110478,
+    "ABBV": 0.109339,
+    "V": 0.105923,
+    "WMT": 0.103645,
+    "AAPL": 0.101367,
+    "MA": 0.096811,
+    "CSCO": 0.087699,
+    "MSFT": 0.08656,
+    "XOM": 0.085421
+  }
+}

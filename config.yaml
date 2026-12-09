@@ -1,0 +1,74 @@
+# Paramètres du projet. Tout le code (scripts, main.py, dashboard, notebook) lit ce fichier.
+
+universe: "sp500"             # univers actif : sp500, ndx ou top30 (--universe pour changer)
+
+# Un univers = un indice, pris tel qu'il était à chaque date (point-in-time), comparé à son ETF.
+# Les compositions sont construites par scripts/1_build_universe.py dans data/universe/.
+universes:
+  sp500:
+    label: "S&P 500"
+    membership: "data/universe/sp500.csv"
+    benchmarks:                 # version D : l'ETF de l'indice et sa version équipondérée
+      SPY: "S&P 500"
+      RSP: "S&P 500 équipondéré"
+    strategy:                   # fixé a priori : le décile supérieur, plafond = 2 × l'équipondéré
+      top_k: 50
+      max_weight: 0.04
+      grid_top_k: [25, 50, 100]
+  ndx:
+    label: "Nasdaq-100"
+    membership: "data/universe/ndx.csv"
+    benchmarks:
+      QQQ: "Nasdaq-100"
+      QQEW: "Nasdaq-100 équipondéré"
+    strategy:
+      top_k: 10
+      max_weight: 0.20
+      grid_top_k: [5, 10, 15]
+  top30:                        # première version : liste fixe choisie en 2026 (biais du survivant)
+    label: "30 grandes valeurs (liste fixe)"
+    tickers: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, ORCL, CSCO, ADBE, CRM, INTC, NFLX, JPM, BAC, V, MA, JNJ, UNH, PFE, MRK, ABBV, PG, KO, PEP, WMT, HD, MCD, DIS, XOM, CVX]
+    benchmarks:
+      SPY: "S&P 500"
+      QQQ: "Nasdaq 100"
+      RSP: "S&P 500 équipondéré"
+    strategy:
+      top_k: 10
+      max_weight: 0.20
+      grid_top_k: [5, 10, 15]
+
+dates:
+  data_start: "2018-01-01"      # historique chargé (sert au calcul du momentum)
+  backtest_start: "2019-01-01"
+  backtest_end: null            # null = dernières données disponibles
+  oos_start: "2023-01-01"       # 2019-2022 = calibrage, 2023 → fin = test hors échantillon
+
+strategy:
+  # rééquilibrage : premier jour de bourse de chaque mois
+  top_k: 10                     # nombre d'actions détenues (remplacé par universes.<nom>.strategy)
+  weighting: "score"            # "score" = pondéré selon les notes, "equal" = parts égales
+  max_weight: 0.20              # plafond par ligne
+  momentum_lookback: 63         # ~3 mois de bourse
+  momentum_skip: 0
+  text_max_age_days: 120        # une note de document reste valable ~1 trimestre
+  llm_weight: 0.5               # poids du texte dans la version C (hybride)
+  cost_bps: 10                  # frais par transaction, en points de base (0,10 %)
+
+llm:
+  # Tout point d'accès compatible OpenAI (Chat Completions) fonctionne : il suffit de changer ces lignes.
+  model: "claude-haiku-5-5"
+  base_url: "http://127.0.0.1:8317/v1"
+  api_key_env: "LLMQUANT_PROXY_KEY"     # nom de la variable qui contient la clé (dans .env.local)
+  knowledge_cutoff: "2026-06-30"        # fin des données d'entraînement : après, le modèle ne peut pas connaître la suite
+  anonymize: true                       # on masque le nom de l'entreprise avant de l'envoyer au LLM
+  prompt_version: "v2"                  # v2 = anonymisation par le llm
+  max_concurrency: 8
+
+sec:
+  user_agent: "LLMQuant student project (Universite Paris Dauphine) contact@example.com"  # à remplacer, ou variable SEC_USER_AGENT
+  forms: ["8-K"]
+  item: "2.02"                  # 8-K item 2.02 = « Results of Operations » (communiqué de résultats)
+
+paths:
+  data: "data"
+  outputs: "outputs"

@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-05T00:11:21+00:00",
+  "asof": "2026-12-04",
+  "rebalance_date": "2026-12-01",
+  "universe": "ndx",
+  "strategy": "C - Hybride",
+  "llm_weight": 0.5,
+  "scorer": "llm",
+  "model": "claude-haiku-5-5",
+  "n_positions": 10,
+  "weights": {
+    "MAR": 0.11119,
+    "NXPI": 0.107405,
+    "APP": 0.102164,
+    "IDXX": 0.101571,
+    "HON": 0.099102,
+    "REGN": 0.098012,
+    "TXN": 0.096826,
+    "MPWR": 0.09564,
+    "MRNA": 0.095417,
+    "CTAS": 0.092674
+  }
+}

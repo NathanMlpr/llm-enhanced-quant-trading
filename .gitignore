@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.env.local
+data/filings/
+data/llm_raw/
+data/.yfinance_cache/
+*.egg-info/
+.ruff_cache/
+
+# déploiement personnel (compte et domaine Cloudflare), hors dépôt public
+deploy/
+.claude/
+.wrangler/
